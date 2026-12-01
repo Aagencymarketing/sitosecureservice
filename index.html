@@ -39,6 +39,12 @@
 <body>
   <a class="skip-link" href="#main">Vai al contenuto</a>
 
+  <a class="topbar" href="#prenota">
+    <span class="dot" aria-hidden="true"></span>
+    <span><strong>Check sicurezza gratuito</strong><span class="hide-sm"> ogni sabato</span> · solo 5 posti</span>
+    <span class="topbar-cta">Prenota <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+  </a>
+
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -55,7 +61,7 @@
           <li><a href="#servizi">Servizi</a></li>
           <li><a href="#pronto-intervento">Pronto intervento</a></li>
           <li><a href="#condomini">Condomini</a></li>
-          <li><a href="#check-gratuito">Check gratuito</a></li>
+          <li class="nav-check"><a href="#check-gratuito">Check gratuito</a></li>
           <li><a href="#chi-siamo">Chi siamo</a></li>
           <li><a href="#contatti">Contatti</a></li>
         </ul>
@@ -92,11 +98,11 @@
           <h1 id="hero-title">La tua porta non deve essere <span class="accent">il punto debole di casa.</span></h1>
           <p class="lead">Dal 2001 lavoriamo su porte blindate, serrature e cilindri a Roma e provincia. Pronto intervento 24 ore su 24 e, spesso, più sicurezza senza cambiare porta. Niente call center: chiami e parli con chi viene da te.</p>
           <div class="hero-ctas">
-            <a class="btn btn-primary btn-lg" href="tel:+393396342903">
-              <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> Chiama ora
-            </a>
             <a class="btn btn-wa btn-lg" href="#prenota">
-              <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg> Check gratuito del sabato
+              <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg> Prenota il check gratuito
+            </a>
+            <a class="btn btn-primary btn-lg" href="tel:+393396342903">
+              <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg> Pronto intervento
             </a>
           </div>
           <ul class="hero-trust">
@@ -122,6 +128,94 @@
           <p class="next-sat">Prossimo sabato: <strong data-next-saturday>—</strong></p>
           <a class="btn btn-wa btn-block" href="#prenota">Prenota su WhatsApp</a>
         </aside>
+      </div>
+    </section>
+
+    <!-- ============ CHECK GRATUITO ============ -->
+    <section class="check" id="check-gratuito" aria-labelledby="check-title">
+      <div class="check-bg" aria-hidden="true"></div>
+      <div class="container check-grid">
+        <div class="check-copy">
+          <p class="eyebrow eyebrow-light"><span class="dot" aria-hidden="true"></span> Ogni sabato, su prenotazione</p>
+          <h2 id="check-title">Check sicurezza della porta: <span class="accent-green">gratuito.</span></h2>
+          <p class="section-lead">Una porta valida con una serratura vecchia è una porta che si apre. Il sabato veniamo da te, controlliamo la porta e ti diciamo com'è messa davvero. Nessun costo, nessun obbligo di acquisto.</p>
+
+          <div class="slots-visual">
+            <span class="slot-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span><strong>Solo 5 posti ogni sabato</strong><br>Prossimo sabato: <strong data-next-saturday>—</strong></span>
+          </div>
+
+          <div class="check-cols">
+            <div>
+              <h3>Cosa controlliamo</h3>
+              <ul class="checklist checklist-light">
+                <li>Serratura: doppia mappa o cilindro europeo</li>
+                <li>Cilindro e defender</li>
+                <li>Scatto, mandate e chiusura</li>
+                <li>Cerniere e stato della porta</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Come funziona</h3>
+              <ol class="mini-steps">
+                <li><strong>Prenoti</strong> con il modulo: si apre WhatsApp con il messaggio già pronto.</li>
+                <li><strong>Ti confermiamo il sabato</strong>: organizziamo i check per zona.</li>
+                <li><strong>Controlliamo la porta</strong> e ti diciamo cosa conviene fare, anche se la risposta è “niente”.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+          <form class="booking booking-check" id="prenota" novalidate aria-labelledby="booking-title">
+            <div class="booking-head">
+              <h3 id="booking-title">Prenota il tuo posto</h3>
+              <span class="slots slots-dark"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg> Max 5 posti a sabato</span>
+            </div>
+
+            <div class="field">
+              <label for="f-name">Nome e cognome</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Es. Mario Rossi">
+            </div>
+            <div class="field">
+              <label for="f-zone">Comune o quartiere</label>
+              <input id="f-zone" name="zone" type="text" autocomplete="address-level2" required placeholder="Es. Roma, Monteverde">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-type">Tipo di ingresso</label>
+                <select id="f-type" name="type">
+                  <option>Porta blindata di appartamento</option>
+                  <option>Porta d'ingresso di casa indipendente</option>
+                  <option>Portone condominiale</option>
+                  <option>Cancello pedonale</option>
+                  <option>Altro</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-sat">Sabato preferito</label>
+                <select id="f-sat" name="saturday" required></select>
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend>Fascia oraria</legend>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="slot" value="Mattina" checked><span>Mattina</span></label>
+                <label class="chip"><input type="radio" name="slot" value="Pomeriggio"><span>Pomeriggio</span></label>
+                <label class="chip"><input type="radio" name="slot" value="Indifferente"><span>Indifferente</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="f-notes">Note <span class="optional">(facoltativo)</span></label>
+              <textarea id="f-notes" name="notes" rows="3" placeholder="Es. la chiave gira a fatica, porta di 15 anni…"></textarea>
+            </div>
+
+            <p class="form-error" role="alert" hidden>Inserisci nome e comune o quartiere per continuare.</p>
+
+            <button class="btn btn-wa btn-lg btn-block" type="submit">
+              <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg> Prenota su WhatsApp
+            </button>
+            <p class="form-note">Il sito non salva i tuoi dati: il messaggio viene inviato solo tramite WhatsApp al 339 634 2903.</p>
+          </form>
       </div>
     </section>
 
@@ -177,6 +271,15 @@
             <h3>Finiture</h3>
             <p>Rivestimenti e cover per citofoni: l'ingresso, oltre che sicuro, torna anche in ordine.</p>
           </article>
+        </div>
+        <div class="check-cta">
+          <div>
+            <p class="check-cta-title">Non sai se la tua porta è sicura? <strong>Te lo diciamo gratis.</strong></p>
+            <p class="check-cta-sub">Check sicurezza ogni sabato, solo 5 posti. Prossimo: <strong data-next-saturday>—</strong></p>
+          </div>
+          <a class="btn btn-wa btn-lg" href="#prenota">
+            <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg> Prenota il check gratuito
+          </a>
         </div>
       </div>
     </section>
@@ -246,42 +349,14 @@
           </li>
         </ul>
       </div>
-    </section>
-
-    <!-- ============ CHECK GRATUITO ============ -->
-    <section class="section" id="check-gratuito" aria-labelledby="check-title">
       <div class="container">
-        <header class="section-head">
-          <p class="eyebrow">Ogni sabato, su prenotazione</p>
-          <h2 id="check-title">Il check sicurezza della tua porta è gratuito</h2>
-          <p class="section-lead">Ogni sabato un nostro tecnico viene a casa tua e controlla lo stato della porta blindata e della serratura. Se trova qualcosa, te lo dice e ti spiega le opzioni. Se è tutto a posto, lo sai con certezza. <strong>Massimo 5 check ogni sabato.</strong></p>
-        </header>
-
-        <ol class="steps">
-          <li class="step">
-            <span class="step-num">1</span>
-            <h3>Prenoti su WhatsApp</h3>
-            <p>Compila il modulo qui sotto: si apre WhatsApp con il messaggio già pronto. Ti basta premere invio.</p>
-          </li>
-          <li class="step">
-            <span class="step-num">2</span>
-            <h3>Ti confermiamo il sabato</h3>
-            <p>Organizziamo i check per zona, così il giro del sabato è sensato. Ti confermiamo giorno e fascia oraria: 5 posti per sabato.</p>
-          </li>
-          <li class="step">
-            <span class="step-num">3</span>
-            <h3>Controlliamo la porta</h3>
-            <p>Serratura, cilindro, defender, scatto e cerniere. Alla fine sai se la tua porta è il punto debole di casa e cosa conviene fare, anche se la risposta è “niente”.</p>
-          </li>
-        </ol>
-
         <div class="check-cta">
           <div>
-            <p class="check-cta-title">Prossimo sabato disponibile: <strong data-next-saturday>—</strong></p>
-            <p class="check-cta-sub">Nessun costo e nessun obbligo di acquisto.</p>
+            <p class="check-cta-title">Il check gratuito vale anche per il <strong>portone del condominio.</strong></p>
+            <p class="check-cta-sub">Amministratore o condòmino: prenota un sabato e controlliamo l'ingresso del palazzo.</p>
           </div>
           <a class="btn btn-wa btn-lg" href="#prenota">
-            <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg> Prenota il tuo posto
+            <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg> Prenota il check
           </a>
         </div>
       </div>
@@ -352,8 +427,8 @@
       <div class="container">
         <header class="section-head section-head-light">
           <p class="eyebrow eyebrow-light">Contatti</p>
-          <h2 id="contatti-title">Parla con noi o prenota il check gratuito</h2>
-          <p class="section-lead">Per un'emergenza chiama subito. Per il check del sabato compila il modulo: si apre WhatsApp con la richiesta già scritta.</p>
+          <h2 id="contatti-title">Parla con noi</h2>
+          <p class="section-lead">Per un'emergenza chiama subito, a qualsiasi ora. Per il check gratuito del sabato prenota con il modulo: si apre WhatsApp con la richiesta già scritta.</p>
         </header>
 
         <div class="contact-grid">
@@ -376,56 +451,19 @@
             </div>
           </div>
 
-          <form class="booking" id="prenota" novalidate aria-labelledby="booking-title">
-            <div class="booking-head">
-              <h3 id="booking-title">Prenota il check gratuito</h3>
+          <div class="check-card">
+            <div class="check-card-head">
+              <span class="badge">Gratis</span>
               <span class="slots slots-dark"><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg> Max 5 posti a sabato</span>
             </div>
+            <h3>Prenota il check sicurezza del sabato</h3>
+            <p>Controlliamo la tua porta blindata senza costi e senza impegno. Ti diciamo se è il punto debole di casa e cosa conviene fare.</p>
+            <p class="next-sat">Prossimo sabato: <strong data-next-saturday>—</strong></p>
+            <a class="btn btn-wa btn-lg btn-block" href="#prenota">
+              <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg> Prenota il check gratuito
+            </a>
+          </div>
 
-            <div class="field">
-              <label for="f-name">Nome e cognome</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Es. Mario Rossi">
-            </div>
-            <div class="field">
-              <label for="f-zone">Comune o quartiere</label>
-              <input id="f-zone" name="zone" type="text" autocomplete="address-level2" required placeholder="Es. Roma, Monteverde">
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="f-type">Tipo di ingresso</label>
-                <select id="f-type" name="type">
-                  <option>Porta blindata di appartamento</option>
-                  <option>Porta d'ingresso di casa indipendente</option>
-                  <option>Portone condominiale</option>
-                  <option>Cancello pedonale</option>
-                  <option>Altro</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="f-sat">Sabato preferito</label>
-                <select id="f-sat" name="saturday" required></select>
-              </div>
-            </div>
-            <fieldset class="field">
-              <legend>Fascia oraria</legend>
-              <div class="chips">
-                <label class="chip"><input type="radio" name="slot" value="Mattina" checked><span>Mattina</span></label>
-                <label class="chip"><input type="radio" name="slot" value="Pomeriggio"><span>Pomeriggio</span></label>
-                <label class="chip"><input type="radio" name="slot" value="Indifferente"><span>Indifferente</span></label>
-              </div>
-            </fieldset>
-            <div class="field">
-              <label for="f-notes">Note <span class="optional">(facoltativo)</span></label>
-              <textarea id="f-notes" name="notes" rows="3" placeholder="Es. la chiave gira a fatica, porta di 15 anni…"></textarea>
-            </div>
-
-            <p class="form-error" role="alert" hidden>Inserisci nome e comune o quartiere per continuare.</p>
-
-            <button class="btn btn-wa btn-lg btn-block" type="submit">
-              <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg> Invia la prenotazione su WhatsApp
-            </button>
-            <p class="form-note">Il sito non salva i tuoi dati: il messaggio viene inviato solo tramite WhatsApp al 339 634 2903.</p>
-          </form>
         </div>
       </div>
     </section>

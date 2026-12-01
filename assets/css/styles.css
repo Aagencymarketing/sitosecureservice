@@ -475,3 +475,87 @@ a.contact-card:hover { background: rgba(255, 255, 255, .09); border-color: rgba(
   .stats span { font-size: .78rem; line-height: 1.3; }
   .quote p { font-size: 1.1rem; }
 }
+
+/* =========================================================
+   CHECK GRATUITO — primary conversion block
+   ========================================================= */
+/* Announcement bar */
+.topbar {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 40px; padding: 8px var(--gutter);
+  padding-top: calc(8px + env(safe-area-inset-top));
+  background: var(--wa); color: #06351c; text-decoration: none;
+  font-size: .9rem; line-height: 1.25; text-align: center;
+}
+.topbar .dot { background: #06351c; animation: none; box-shadow: none; }
+.topbar-cta { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-head); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.topbar-cta .i { width: 15px; height: 15px; }
+.topbar:hover .topbar-cta .i { transform: translateX(2px); }
+
+/* Nav pill */
+.main-nav .nav-check a { background: var(--wa); color: #06351c; font-weight: 700; padding-left: 16px; padding-right: 16px; border-radius: 999px; }
+.main-nav .nav-check a:hover { background: #1fbf5b; color: #06351c; }
+
+/* Section */
+.check { position: relative; color: #fff; padding: 96px 0; overflow: hidden; isolation: isolate; scroll-margin-top: var(--header-h); }
+.check-bg { position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(700px 420px at 10% 0%, rgba(37, 211, 102, .18), transparent 60%),
+    radial-gradient(800px 500px at 100% 100%, rgba(0, 120, 240, .35), transparent 60%),
+    linear-gradient(160deg, var(--deep-700) 0%, var(--navy-900) 55%, var(--navy-950) 100%);
+}
+.check-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: start; }
+.check-grid > * { min-width: 0; }
+.check h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 800; font-stretch: 112%; }
+.accent-green { color: var(--wa); }
+.check .section-lead { color: #c9d6ea; font-size: 1.1rem; }
+.slots-visual { display: flex; align-items: center; gap: 16px; margin: 28px 0 32px; padding: 16px 20px; border-radius: var(--radius); background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); line-height: 1.4; }
+.slots-visual strong { color: #fff; }
+.slots-visual span:last-child { color: #c9d6ea; font-size: .95rem; }
+.slot-dots { display: flex; gap: 6px; flex: none; }
+.slot-dots i { width: 14px; height: 30px; border-radius: 4px; background: var(--wa); box-shadow: 0 0 12px rgba(37, 211, 102, .5); }
+.check-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.check-cols h3 { font-size: 1.05rem; font-weight: 700; color: #8cc3ff; text-transform: uppercase; letter-spacing: .1em; font-stretch: 110%; margin-bottom: 14px; }
+.checklist-light li { color: #e6eef9; }
+.checklist-light li::before { background-color: rgba(37, 211, 102, .18); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%2325d366' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+.mini-steps { display: grid; gap: 14px; counter-reset: ms; }
+.mini-steps li { position: relative; padding-left: 38px; color: #c9d6ea; font-size: .95rem; line-height: 1.5; counter-increment: ms; }
+.mini-steps li::before { content: counter(ms); position: absolute; left: 0; top: -1px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-500); color: #fff; font-family: var(--font-head); font-weight: 800; font-size: .85rem; }
+.mini-steps strong { color: #fff; }
+.booking-check { position: sticky; top: calc(var(--header-h) + 20px); border: 3px solid var(--wa); }
+
+/* Contacts check card */
+.check-card { background: #fff; color: var(--ink); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-lg); border: 3px solid var(--wa); }
+.check-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.check-card h3 { font-size: 1.5rem; font-weight: 800; font-stretch: 108%; }
+.check-card > p:not(.next-sat) { color: var(--ink-soft); }
+.check-card .next-sat strong { color: var(--ink); }
+
+/* CTA strips placed inside other sections */
+.cards + .check-cta { margin-top: 32px; }
+#condomini .check-cta { margin-top: 40px; }
+.check-cta-title strong { color: var(--wa); }
+
+@media (max-width: 1024px) {
+  .check { padding: 72px 0; }
+  .check-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .booking-check { position: static; }
+}
+@media (max-width: 720px) {
+  .check { padding: 56px 0; }
+  .check-cols { grid-template-columns: 1fr; gap: 28px; }
+  .check-card { padding: 24px 18px; }
+}
+@media (max-width: 480px) {
+  .topbar { font-size: .82rem; gap: 8px; }
+  .slots-visual { padding: 14px; gap: 12px; }
+  .slot-dots i { width: 10px; height: 24px; }
+}
+.hero-card { border: 3px solid var(--wa); }
+.hero-card::before { display: none; }
+/* On tablet/mobile the full check section follows the hero directly: avoid showing the same checklist twice */
+@media (max-width: 1024px) { .hero-card { display: none; } }
+@media (max-width: 380px) {
+  .topbar { font-size: .76rem; gap: 6px; padding-left: 10px; padding-right: 10px; }
+  .topbar .dot { display: none; }
+}

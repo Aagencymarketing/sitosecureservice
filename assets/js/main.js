@@ -18,6 +18,8 @@
   function setMenu(open) {
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Chiudi il menu" : "Apri il menu");
+    // The announcement bar can push the header down: anchor the panel to its real bottom edge
+    if (open) nav.style.top = Math.max(0, header.getBoundingClientRect().bottom) + "px";
     nav.classList.toggle("is-open", open);
     document.body.style.overflow = open ? "hidden" : "";
   }
