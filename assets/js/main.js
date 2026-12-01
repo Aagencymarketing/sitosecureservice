@@ -96,16 +96,15 @@
     }
     errorBox.hidden = true;
 
-    var slot = form.querySelector('input[name="slot"]:checked');
     var notes = F.notes.value.trim();
     var lines = [
-      "Ciao Secure Service 24, vorrei prenotare il *check sicurezza gratuito* del sabato.",
+      "Ciao Secure Service 24, vorrei prenotare il *check sicurezza gratuito* del sabato mattina.",
       "",
       "• Nome: " + name,
       "• Zona: " + zone,
       "• Ingresso: " + F.type.value,
       "• Sabato preferito: " + F.saturday.value,
-      "• Fascia oraria: " + (slot ? slot.value : "Indifferente")
+      "• Orario: mattina"
     ];
     if (notes) lines.push("• Note: " + notes);
     lines.push("", "Attendo conferma, grazie!");

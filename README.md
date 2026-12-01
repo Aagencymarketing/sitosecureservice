@@ -13,4 +13,4 @@ Numero WhatsApp/telefono: `393396342903` in `assets/js/main.js` (`WA_NUMBER`) e 
 
 Deploy: Vercel, progetto statico senza framework.
 
-Cache: CSS e JS hanno `?v=N` in `index.html` (attualmente `v=4`): a ogni modifica di CSS o JS incrementare il numero.
+Cache: CSS e JS hanno `?v=N` in `index.html` (attualmente `v=5`): a ogni modifica di CSS o JS incrementare il numero.
