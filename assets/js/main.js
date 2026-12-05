@@ -118,6 +118,28 @@
     });
   });
 
+  /* ---------- Clean URL: no #section in the address bar ---------- */
+  // The browser still jumps to the section (smooth scroll, header offset, focus);
+  // we only drop the fragment from the address afterwards.
+  function cleanUrl() {
+    if (location.hash && history.replaceState) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute("href").length < 2) return;
+    if (a.getAttribute("href") === "#top") {
+      // #top is the sticky header, always "in view": the browser would not scroll
+      e.preventDefault();
+      window.scrollTo({ top: 0 }); // smooth via CSS, instant with reduced motion
+      return;
+    }
+    setTimeout(cleanUrl, 0);
+  });
+  // Shared links like /#condomini still open on the section, then the address is cleaned
+  window.addEventListener("load", cleanUrl);
+
   /* ---------- Footer year ---------- */
   var y = document.querySelector("[data-year]");
   if (y) y.textContent = String(new Date().getFullYear());
